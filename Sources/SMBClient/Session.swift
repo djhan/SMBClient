@@ -483,6 +483,13 @@ public class Session {
       }
     }
 
+    try await deleteEmptyDirectory(path: path)
+  }
+
+  /// Deletes the directory only if it is empty (no client-side recursion).
+  /// The server rejects a non-empty directory (STATUS_DIRECTORY_NOT_EMPTY on SetInfo),
+  /// which surfaces as an `ErrorResponse`; the related Close still releases the handle.
+  public func deleteEmptyDirectory(path: String) async throws {
     let createRequest = Create.Request(
       messageId: messageId.next(),
       treeId: treeId,

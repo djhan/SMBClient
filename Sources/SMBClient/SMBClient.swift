@@ -114,6 +114,10 @@ public class SMBClient {
         try await session.deleteDirectory(path: Pathname.normalize(path))
     }
     
+    public func deleteEmptyDirectory(path: String) async throws {
+        try await session.deleteEmptyDirectory(path: Pathname.normalize(path))
+    }
+
     public func deleteFile(path: String) async throws {
         try await session.deleteFile(path: Pathname.normalize(path))
     }
